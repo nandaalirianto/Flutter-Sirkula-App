@@ -1,5 +1,13 @@
+import 'package:Sirkula/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../services/auth_services.dart';
+
+import 'package:provider/provider.dart';
+
+import '../../services/session.dart';
+
 // import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../beranda.dart';
 import 'registerScreen.dart';
@@ -13,6 +21,33 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool isPasswordVisible = false;
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  final _auth = auth_services();
+  bool _loading = false;
+
+  Future<void> _login() async {
+    setState(() => _loading = true);
+    try {
+      await context.read<AuthProvider>().login(
+        _email.text.trim(),
+        _password.text,
+      );
+      // await SessionService.simpan(user); // simpan sesi di HP
+      // if (!mounted) return;
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(builder: (_) => homesirkula()),
+      // );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,28 +105,105 @@ class _LoginScreenState extends State<LoginScreen> {
                       Column(
                         spacing: 24,
                         children: [
-                          TextFormField(
-                            // obscureText: !isPasswordVisible,
-                            decoration: InputDecoration(
-                              labelText: 'Username',
-                              hintText: 'masukkan username anda',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(8),
+                          Container(
+                            // width: 348,
+                            // height: 60,
+                            child: Column(
+                              spacing: 24,
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      child: Text(
+                                        'Email :',
+                                        style: TextStyle(
+                                          color: const Color(0xFF646363),
+                                          fontSize: 12,
+                                          fontFamily: 'Poppins',
+                                          fontWeight: FontWeight.w600,
+                                          height: 1.83,
+                                        ),
+                                      ),
+                                    ),
+                                    TextFormField(
+                                      // obscureText: !isPasswordVisible,
+                                      controller: _email,
+                                      decoration: InputDecoration(
+                                        // labelText: 'Username',
+                                        hintText: 'masukkan Email anda',
+                                        hintStyle: TextStyle(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(8),
+                                          ),
+                                          borderSide: BorderSide(
+                                            color: const Color.fromARGB(
+                                              255,
+                                              90,
+                                              89,
+                                              89,
+                                            ).withValues(alpha: 0.3),
+                                            width: 1,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                            ),
-                          ),
-                          TextFormField(
-                            obscureText: !isPasswordVisible,
-                            decoration: InputDecoration(
-                              labelText: 'Password',
-                              hintText: 'masukkan password anda ',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(8),
+
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      child: Text(
+                                        'Password :',
+                                        style: TextStyle(
+                                          color: const Color(0xFF646363),
+                                          fontSize: 12,
+                                          fontFamily: 'Poppins',
+                                          fontWeight: FontWeight.w600,
+                                          height: 1.83,
+                                        ),
+                                      ),
+                                    ),
+                                    TextFormField(
+                                      obscureText: !isPasswordVisible,
+                                      controller: _password,
+                                      decoration: InputDecoration(
+                                        // labelText: 'Username',
+                                        hintText: 'masukkan password anda',
+                                        hintStyle: TextStyle(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(8),
+                                          ),
+                                          borderSide: BorderSide(
+                                            color: const Color.fromARGB(
+                                              255,
+                                              90,
+                                              89,
+                                              89,
+                                            ).withValues(alpha: 0.3),
+                                            width: 1,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
+                              ],
                             ),
                           ),
                         ],
@@ -106,24 +218,31 @@ class _LoginScreenState extends State<LoginScreen> {
                             width: 262,
                             height: 51,
                             child: ElevatedButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => homesirkula(),
-                                  ),
-                                );
-                              },
+                              onPressed: _loading ? null : _login,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 49, 144, 5,),
-                              ),
-                              child: const Text(
-                                "Masuk",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
+                                backgroundColor: const Color.fromARGB(
+                                  255,
+                                  49,
+                                  144,
+                                  5,
                                 ),
                               ),
+                              child: _loading
+                                  ? const SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Text(
+                                      "Masuk",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                      ),
+                                    ),
                             ),
                           ),
                           Text("atau masuk dengan", style: TextStyle()),
@@ -133,10 +252,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             children: [
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => homesirkula(),
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Fitur belum tersedia'),
                                     ),
                                   );
                                 },
@@ -148,10 +266,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => homesirkula(),
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Fitur belum tersedia'),
                                     ),
                                   );
                                 },
@@ -163,10 +280,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => registerScreen(),
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Fitur belum tersedia'),
                                     ),
                                   );
                                 },

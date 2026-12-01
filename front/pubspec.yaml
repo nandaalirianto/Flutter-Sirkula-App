@@ -38,6 +38,12 @@ dependencies:
   http: ^1.6.0
   font_awesome_flutter: ^11.0.0
   flutter_svg: ^2.3.2
+  device_preview: ^3.0.0
+  shared_preferences: ^2.5.6
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  geolocator: ^14.1.2
+  image_picker: ^1.2.4
  
 
 dev_dependencies:
@@ -75,10 +81,11 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/sirkula.png
+    - assets/images/iconapk.png
     - assets/images/Google_logo.svg
     - assets/images/facebook.svg
     - assets/images/apple.svg
-    - assets/images/Banner-makanan.png
+    - assets/images/banner aplikasi sirkula.jpeg
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -92,9 +99,10 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
+  fonts:
+    - family: Poppins
+      fonts:
+          - asset: assets/font/Poppins-SemiBold.ttf
   #       - asset: fonts/Schyler-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
