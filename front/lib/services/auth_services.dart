@@ -5,7 +5,9 @@ import 'package:http/http.dart' as http;
 import '../models/user.dart';
 
 class auth_services {
-  static const String baseUrl = 'http://localhost:3000';
+  // static const String baseUrl = 'http://localhost:3000';
+  static const String baseUrl = 'https://unfeeling-flypaper-booted.ngrok-free.dev';
+
 
   Future<User> login(String email, String password) async {
     final res = await http.post(

@@ -7,7 +7,9 @@ import '../models/toko.dart';
 import 'package:image_picker/image_picker.dart';
 
 class TokoService {
-  static const String baseUrl = 'http://localhost:3000'; // Chrome
+  // static const String baseUrl = 'http://localhost:3000'; // Chrome
+  static const String baseUrl = 'https://unfeeling-flypaper-booted.ngrok-free.dev';
+
 
   Future<List<Toko>> getToko() async {
     final res = await http.get(Uri.parse('$baseUrl/toko'));

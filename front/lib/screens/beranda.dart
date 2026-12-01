@@ -158,7 +158,7 @@ class _BannerAtas extends StatelessWidget {
         child: Stack(
           children: [
             Image.asset(
-              'assets/images/Banner aplikasi sirkula.jpeg',
+              'assets/images/banner aplikasi sirkula.jpeg',
               width: double.infinity,
               height: 174,
               fit: BoxFit.cover,
